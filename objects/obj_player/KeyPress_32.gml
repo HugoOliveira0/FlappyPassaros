@@ -4,8 +4,8 @@
 if (global.perdeu) exit;	
 
 
-// Só pode bater asa se não estiver batendo asa
-if (image_index < 1)
+// Só pode bater asa se não estiver batendo asa e se a transição estiver acabado
+if (image_index < 1 && !global.transicao)
 {
 	// Subindo pra Cima
 	vspeed = -4;

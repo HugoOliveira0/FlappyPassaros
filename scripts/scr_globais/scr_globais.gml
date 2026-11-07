@@ -1,3 +1,9 @@
+// Ramdomizando o jogo
+randomize();
+
+
+// Iniciando o debug para ver o framerate do jogo
+// show_debug_overlay(true);
 
 //Inicializando as variáveis globais
 #region Variáveis
@@ -22,6 +28,19 @@ global.destino = rm_jogo;
 
 // Variável para saber se minha transição começou
 global.transicao = false;
+
+// Variável para saber que o item está bloqueado
+// Eu tenho 3 itens
+// Eu vou avisar se o item está bloqueado ou não (true ou false)
+global.itens_bloqueados = [false, true, true];
+
+// Variável para saber se o item está selecionado
+global.selecionado = [true, false, false];
+
+global.passaro_atual = spr_arara;
+
+// Variável para saber se os efeitos estão ativos;
+global.efeitos = true;
 
 #endregion
 
@@ -57,13 +76,14 @@ function perde_jogo()
 	layer_sequence_create("assets_transicao", 0, 0, seq_transicao1);
 }
 
-
+// Chamada no fim da sequencia 1
 function muda_room()
 {
 	global.transicao = true;
 	room_goto(global.destino);
 }
 
+// Essa função está sendo chamada no fim da sequencia 2
 function inicia_jogo()
 {
 	// Resetando a variável de controle de transição
@@ -79,6 +99,13 @@ function inicia_jogo()
 			gravity = 0.1;	
 		}
 	}
+}
+
+function altera_efeitos()
+{
+	layer_enable_fx("ef_folhas", global.efeitos);
+	layer_enable_fx("ef_ondas", global.efeitos);	
+	layer_enable_fx("inst_coletavel", global.efeitos);	
 }
 
 #endregion
