@@ -1,6 +1,14 @@
 /// @description Desenhando o objeto
 
-draw_sprite_ext(spr_bloqueado, bloqueado, x, y, 3, 3, 0, c_white, 1)
+// Desenhando o fundo do icone
+if (selecionado)
+{
+	draw_sprite_ext(spr_bloqueado, 2, x, y, escala_fundo_x, escala_fundo_y, 0, c_white, 1)
+}
+else
+{
+	draw_sprite_ext(spr_bloqueado, bloqueado, x, y, escala_fundo_x, escala_fundo_y, 0, c_white, 1)
+}
 
 draw_self();
 

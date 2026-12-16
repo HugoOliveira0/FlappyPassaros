@@ -21,7 +21,7 @@ global.level = 1;
 global.lista_pontos = [100, 250, 500, 800, 1200, 1800, 2500, 3500, 5000]
 
 // Variável dos coletáveis
-global.coletavel = 0;
+global.coletavel = 30;
 
 // Variável de destino dos botões
 global.destino = rm_jogo;
